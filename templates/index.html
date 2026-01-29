@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Authentication Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🎯 Face Authentication Attendance System</h1>
+            <div class="stats-bar" id="statsBar">
+                <div class="stat">
+                    <span class="stat-label">Total Users</span>
+                    <span class="stat-value" id="totalUsers">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Today's Attendance</span>
+                    <span class="stat-value" id="todayAttendance">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">System Status</span>
+                    <span class="stat-value status-online" id="systemStatus">Online</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('register')">
+                <span class="icon">📝</span> Register
+            </button>
+            <button class="tab-btn" onclick="showTab('attendance')">
+                <span class="icon">✅</span> Attendance
+            </button>
+            <button class="tab-btn" onclick="showTab('records')">
+                <span class="icon">📊</span> Records
+            </button>
+        </nav>
+
+        <!-- Register Tab -->
+        <div id="registerTab" class="tab-content active">
+            <div class="card">
+                <h2>Register New User</h2>
+                <div class="form-section">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" required placeholder="Enter full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="userId">User ID (Optional)</label>
+                            <input type="text" id="userId" placeholder="Auto-generated if empty">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email (Optional)</label>
+                            <input type="email" id="email" placeholder="user@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="department">Department (Optional)</label>
+                            <input type="text" id="department" placeholder="Enter department">
+                        </div>
+                    </form>
+
+                    <div class="camera-section">
+                        <div class="video-container">
+                            <video id="registerVideo" autoplay></video>
+                            <canvas id="registerCanvas" style="display: none;"></canvas>
+                            <div class="camera-overlay">
+                                <div class="face-guide"></div>
+                            </div>
+                        </div>
+                        <div class="camera-controls">
+                            <button class="btn btn-secondary" onclick="startCamera('register')">
+                                📷 Start Camera
+                            </button>
+                            <button class="btn btn-primary" onclick="captureAndRegister()" id="captureRegisterBtn" disabled>
+                                📸 Capture & Register
+                            </button>
+                            <button class="btn btn-secondary" onclick="stopCamera('register')">
+                                ⏹️ Stop Camera
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="registerMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Attendance Tab -->
+        <div id="attendanceTab" class="tab-content">
+            <div class="card">
+                <h2>Mark Attendance</h2>
+                <div class="attendance-actions">
+                    <button class="action-btn punch-in" onclick="setAttendanceAction('punch_in')">
+                        <span class="icon">➡️</span>
+                        <span class="text">Punch In</span>
+                    </button>
+                    <button class="action-btn punch-out" onclick="setAttendanceAction('punch_out')">
+                        <span class="icon">⬅️</span>
+                        <span class="text">Punch Out</span>
+                    </button>
+                </div>
+
+                <div class="camera-section">
+                    <div class="video-container">
+                        <video id="attendanceVideo" autoplay></video>
+                        <canvas id="attendanceCanvas" style="display: none;"></canvas>
+                        <div class="camera-overlay">
+                            <div class="face-guide"></div>
+                        </div>
+                    </div>
+                    <div class="camera-controls">
+                        <button class="btn btn-secondary" onclick="startCamera('attendance')">
+                            📷 Start Camera
+                        </button>
+                        <button class="btn btn-primary" onclick="captureAndAuthenticate()" id="captureAttendanceBtn" disabled>
+                            ✅ Authenticate & Mark
+                        </button>
+                        <button class="btn btn-secondary" onclick="stopCamera('attendance')">
+                            ⏹️ Stop Camera
+                        </button>
+                    </div>
+                </div>
+
+                <div id="attendanceMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Records Tab -->
+        <div id="recordsTab" class="tab-content">
+            <div class="card">
+                <h2>Attendance Records</h2>
+                <div class="records-controls">
+                    <input type="text" id="searchUser" placeholder="Search by name or user ID..." onkeyup="filterUsers()">
+                    <button class="btn btn-primary" onclick="loadAllUsers()">
+                        🔄 Refresh
+                    </button>
+                </div>
+
+                <div id="usersList" class="users-list">
+                    <div class="loading">Loading users...</div>
+                </div>
+
+                <div id="userDetails" class="user-details" style="display: none;">
+                    <button class="btn btn-secondary" onclick="closeUserDetails()">← Back to List</button>
+                    <div id="userDetailsContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

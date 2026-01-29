@@ -1,6 +1,6 @@
 # Face Authentication Attendance System
 
-A complete face recognition-based attendance system with anti-spoofing capabilities, built with Python, OpenCV, and dlib.
+A complete face recognition-based attendance system with anti-spoofing capabilities, built with Python, OpenCV, and dlib. Now features a modern web interface with real-time camera access!
 
 ## 🎯 Features
 
@@ -11,12 +11,18 @@ A complete face recognition-based attendance system with anti-spoofing capabilit
 - **Multi-user Support**: Register and manage multiple users
 - **Robust to Lighting**: Adaptive histogram equalization for varying lighting conditions
 - **Quality Validation**: Automatic face quality scoring before registration
+- **🌐 Web UI**: Modern, responsive web interface with real-time camera access
+- **📊 Dashboard**: Live statistics and attendance tracking
+- **🚀 Deploy Ready**: Configured for easy deployment to Vercel and other platforms
 
 ## 📋 Table of Contents
 
 - [System Architecture](#system-architecture)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
+  - [Web Interface (Recommended)](#web-interface-recommended)
+  - [Command Line Interface](#command-line-interface)
+- [Deployment to Vercel](#deployment-to-vercel)
 - [Technical Details](#technical-details)
 - [Usage Guide](#usage-guide)
 - [Accuracy & Limitations](#accuracy--limitations)
@@ -28,6 +34,12 @@ A complete face recognition-based attendance system with anti-spoofing capabilit
 
 ```
 Face Authentication Attendance System/
+├── app.py                   # Flask web application
+├── templates/
+│   └── index.html          # Web UI
+├── static/
+│   ├── style.css           # Styles
+│   └── script.js           # Frontend logic
 ├── data/
 │   ├── embeddings/          # Face embeddings (128-dim vectors)
 │   ├── users/               # User profiles (JSON)
@@ -38,8 +50,11 @@ Face Authentication Attendance System/
 │   ├── liveness_detector.py # Anti-spoofing (blink + movement)
 │   ├── attendance_manager.py # Attendance tracking
 │   └── utils.py             # Helper functions
-├── main.py                  # Main application
+├── main.py                  # CLI application
+├── vercel.json             # Vercel deployment config
+├── start.sh                # Quick start script
 ├── requirements.txt         # Dependencies
+├── DEPLOYMENT.md           # Deployment guide
 └── README.md               # This file
 ```
 
@@ -119,7 +134,37 @@ python -c "import cv2, face_recognition, dlib; print('✓ All dependencies insta
 
 ## 🚀 Quick Start
 
-### Run the Application
+### Web Interface (Recommended)
+
+#### Option 1: Use Start Script
+```bash
+./start.sh
+```
+
+#### Option 2: Manual Start
+```bash
+# Install Flask dependencies
+pip install Flask Flask-CORS
+
+# Run the web app
+python app.py
+```
+
+Then open your browser to: **http://localhost:5000**
+
+#### Features:
+- 📝 **Register Tab**: Register new users with webcam
+- ✅ **Attendance Tab**: Mark punch-in/punch-out
+- 📊 **Records Tab**: View attendance history and statistics
+- 📱 Real-time camera preview
+- 🎯 Face detection guide overlay
+- 📈 Live dashboard statistics
+
+For detailed web UI usage, see [WEB_UI_GUIDE.md](WEB_UI_GUIDE.md)
+
+---
+
+### Command Line Interface
 
 ```bash
 python main.py
@@ -161,6 +206,45 @@ python main.py
    - View personal attendance
    - View all attendance for today
    - View summary report
+
+---
+
+## 🚀 Deployment to Vercel
+
+### Quick Deploy
+
+1. **Install Vercel CLI:**
+   ```bash
+   npm install -g vercel
+   ```
+
+2. **Initialize Git (if not done):**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   ```
+
+3. **Deploy:**
+   ```bash
+   vercel
+   ```
+
+4. **Access your app at:** `https://your-project.vercel.app`
+
+### Important Notes for Vercel
+
+⚠️ **Limitations:**
+- Vercel has read-only filesystem (attendance data won't persist)
+- 10-second timeout on free tier
+- Better for demos than production
+
+✅ **For Production:**
+- Consider Railway, Heroku, or DigitalOcean
+- Use external database (PostgreSQL, MongoDB)
+- Implement cloud storage (AWS S3, Cloudinary)
+
+📖 **Full deployment guide:** See [DEPLOYMENT.md](DEPLOYMENT.md)
 
 ## 🔬 Technical Details
 
